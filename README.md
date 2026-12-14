@@ -1,6 +1,23 @@
-# Bank of Australia — Assignment 2 Prototype
+# Banking Data Warehouse & Analytics Platform
 
-Integrates savings, credit-card and loan data into a customer warehouse. Includes Data Vault history, dimensional reporting, a Neo4j graph and a Streamlit dashboard.
+*An academic team project developed for 32113 Advanced Database at the University of Technology Sydney (UTS).*
+
+## Project Overview
+
+This project explores how banking data from multiple sources can be integrated into a unified data warehouse to support customer analysis and reporting.
+
+The platform brings together **savings, credit-card and loan data**, using **Data Vault modelling** for historical data management and **dimensional modelling** for analytical reporting. It also incorporates **Neo4j** for graph-based data exploration and a **Streamlit dashboard** for interactive visualisation.
+
+## My Contribution
+
+I was responsible for designing the **relational table schemas for the credit-card module**, including defining the relationships between customer, account, daily balance and transaction data.
+
+This work contributed to the database structure used in the team's integrated implementation.
+
+## Repository Overview
+
+This repository contains the integrated team implementation, including database schemas, ETL processes, analytical components, supporting documentation and application code.
+  
 
 ## Project layout
 
