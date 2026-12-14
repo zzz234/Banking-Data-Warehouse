@@ -1,0 +1,44 @@
+Validation: PASSED
+Dataset: /workspace/data
+Counts: {'enterprise_customers': 500, 'accounts': 900, 'snapshots': 78958, 'transactions': 93071, 'customer_dates': 45000, 'published_dates': 90}
+Measured validation time: 9.243 seconds
+
+PASS oracle_file_checksums: null
+PASS input_file_checksums: null
+PASS postgresql_15_or_later: "15.19 (Debian 15.19-1.pgdg12+2)"
+PASS dataset_has_successful_complete_pipeline_run: {"run_id": "b0b3987a-25d3-4242-bbaa-7b9e76a8144d"}
+PASS all_account_identities_and_attributes: {"expected_rows": 900, "actual_rows": 900, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS entire_account_date_key_set_and_amounts: {"expected_rows": 78958, "actual_rows": 78958, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS entire_transaction_key_set_and_values: {"expected_rows": 93071, "actual_rows": 93071, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_daily_transaction_counts_and_movements: {"expected_rows": 1025, "actual_rows": 1025, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_daily_merchant_purchase_totals: {"expected_rows": 4836, "actual_rows": 4836, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS transactions_reconcile_to_balances: {"mismatched_account_dates": 0, "scope": "all published Gold history; opening balance starts at zero"}
+PASS transactions_follow_opening_and_closure_dates: {"invalid_transaction_days": 0}
+PASS entire_customer_date_aggregations: {"expected_rows": 45000, "actual_rows": 45000, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_product_category_counts: {"expected_rows": 270, "actual_rows": 270, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_product_combination_counts: {"expected_rows": 697, "actual_rows": 697, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS zero_to_three_category_distribution: {"expected_rows": 360, "actual_rows": 360, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_cross_product_ownership_counts: {"expected_rows": 810, "actual_rows": 810, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS all_daily_borrowing_report_totals: {"expected_rows": 90, "actual_rows": 90, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS deterministic_current_customer_profiles: {"expected_rows": 500, "actual_rows": 500, "missing_keys": 0, "unexpected_keys": 0, "duplicate_keys": 0, "mismatched_values": 0, "examples": [], "missing_examples": []}
+PASS age_uses_selected_business_date: {"mismatched_rows": 0}
+PASS all_requested_dates_published: {"expected_dates": 90, "published_dates": 90}
+PASS publication_account_population_counts: null
+PASS consistent_publication_metadata: {"inconsistent_facts": 0}
+PASS consistent_transaction_publication_metadata: {"inconsistent_transaction_facts": 0}
+PASS successful_source_counts_reconcile: {"unreconciled_files": 0}
+PASS known_fixture_borrowing_excludes_savings: null
+PASS closed_balances_zero: {"closed_observations": 2325}
+PASS active_zero_balances_retain_holdings: {"active_zero_observations": 4655, "verified_by": "entire_customer_date_aggregations"}
+PASS referential_and_account_fact_integrity: null
+PASS all_vault_balance_raw_provenance: {"invalid_references": 0}
+PASS gold_values_derive_from_referenced_vault_versions: {"invalid_facts": 0}
+PASS gold_transactions_derive_from_referenced_vault_events: {"invalid_transaction_facts": 0}
+PASS all_vault_transaction_raw_provenance: {"invalid_transaction_raw_references": 0}
+
+Observed query execution times (single warm/cold mixed run; no before/after claims):
+customer_360: 2.355 ms; inspect explain_analyze.json for actual plan, loops, buffers and row counts.
+product_combinations: 2.12 ms; inspect explain_analyze.json for actual plan, loops, buffers and row counts.
+borrowing_daily: 135.804 ms; inspect explain_analyze.json for actual plan, loops, buffers and row counts.
+transaction_daily: 5.099 ms; inspect explain_analyze.json for actual plan, loops, buffers and row counts.
+merchant_spend: 27.472 ms; inspect explain_analyze.json for actual plan, loops, buffers and row counts.

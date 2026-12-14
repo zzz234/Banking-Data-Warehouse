@@ -1,0 +1,92 @@
+{
+  "status": "PASSED",
+  "namespace": "boa",
+  "checked_at": "2026-10-13T07:11:50.286151+00:00",
+  "business_date": "2026-03-31",
+  "published_run_id": "b0b3987a-25d3-4242-bbaa-7b9e76a8144d",
+  "checks": [
+    {
+      "name": "Customer",
+      "status": "PASSED",
+      "expected": 500,
+      "actual": 500,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "Account",
+      "status": "PASSED",
+      "expected": 900,
+      "actual": 900,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "Product",
+      "status": "PASSED",
+      "expected": 3,
+      "actual": 3,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "Merchant",
+      "status": "PASSED",
+      "expected": 60,
+      "actual": 60,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "Address",
+      "status": "PASSED",
+      "expected": 476,
+      "actual": 476,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "HOLDS",
+      "status": "PASSED",
+      "expected": 900,
+      "actual": 900,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "OF_PRODUCT",
+      "status": "PASSED",
+      "expected": 900,
+      "actual": 900,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "LIVES_AT",
+      "status": "PASSED",
+      "expected": 500,
+      "actual": 500,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "TRANSACTED_AT",
+      "status": "PASSED",
+      "expected": 8947,
+      "actual": 8947,
+      "missing_or_changed": 0,
+      "unexpected_or_changed": 0
+    },
+    {
+      "name": "managed_relationship_types",
+      "status": "PASSED",
+      "unexpected": 0
+    }
+  ],
+  "query_rows": {
+    "borrowing_customers": 133,
+    "household_borrowing": 16,
+    "shared_merchants": 60,
+    "related_customers": 0
+  }
+}

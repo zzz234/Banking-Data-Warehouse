@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-10-09T07:11:28.934986+00:00",
+  "offline_status": "PASSED",
+  "offline_tests": 68,
+  "suites": [
+    {
+      "suite": "graph_ui",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "refactor",
+      "tests": 51,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "coverage": [
+    "Python syntax and imports used by regression tests",
+    "PostgreSQL syntax parsing of all 16 SQL files (not database execution)",
+    "All four INSERT scripts compared with the original JSONL data, allowing the existing currency normalisation",
+    "Input and independent expected-result checksums",
+    "Compose paths and connection settings (YAML checks, not docker compose validation)",
+    "Step order and failure/rollback behavior using a simulated connection",
+    "Exact-decimal CSV exports",
+    "Graph ownership/property corruption detection and Streamlit AppTest interactions"
+  ],
+  "live_postgresql_neo4j_integration": "NOT_RUN: Docker and local PostgreSQL are unavailable",
+  "command_for_live_acceptance": "python test_pipeline.py (inside the started Python container)",
+  "sql_files": 16,
+  "python_files": 21
+}

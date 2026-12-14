@@ -1,0 +1,51 @@
+{
+  "status": "PASSED",
+  "started_at": "2026-10-11T13:00:40.023251+00:00",
+  "steps": [
+    "boa_etl/01_check_environment.py",
+    "boa_etl/02_create_schemas.py",
+    "load_sample_data.py",
+    "boa_etl/03_profile_sources.py",
+    "boa_etl/04_load_bronze.py",
+    "boa_etl/05_build_silver_etl.py",
+    "boa_etl/06_build_gold_etl.py",
+    "boa_etl/07_validate_warehouse.py",
+    "boa_etl/08_run_analytics.py",
+    "boa_etl/09_build_graph.py"
+  ],
+  "counts_before_rerun": {
+    "boa_bronze.source_record": 174643,
+    "boa_gold.dim_account": 900,
+    "boa_gold.dim_customer": 500,
+    "boa_gold.dim_date": 90,
+    "boa_gold.dim_product": 3,
+    "boa_gold.dim_transaction_type": 12,
+    "boa_gold.fact_account_daily_snapshot": 78958,
+    "boa_gold.fact_transaction": 93071,
+    "boa_vault.hub_account": 900,
+    "boa_vault.hub_customer": 500,
+    "boa_vault.link_customer_account": 900,
+    "boa_vault.sat_account_daily_balance": 78958,
+    "boa_vault.sat_account_profile": 900,
+    "boa_vault.sat_account_transaction": 93071,
+    "boa_vault.sat_customer_profile": 500
+  },
+  "counts_after_rerun": {
+    "boa_bronze.source_record": 174643,
+    "boa_gold.dim_account": 900,
+    "boa_gold.dim_customer": 500,
+    "boa_gold.dim_date": 90,
+    "boa_gold.dim_product": 3,
+    "boa_gold.dim_transaction_type": 12,
+    "boa_gold.fact_account_daily_snapshot": 78958,
+    "boa_gold.fact_transaction": 93071,
+    "boa_vault.hub_account": 900,
+    "boa_vault.hub_customer": 500,
+    "boa_vault.link_customer_account": 900,
+    "boa_vault.sat_account_daily_balance": 78958,
+    "boa_vault.sat_account_profile": 900,
+    "boa_vault.sat_account_transaction": 93071,
+    "boa_vault.sat_customer_profile": 500
+  },
+  "finished_at": "2026-10-11T13:02:40.064481+00:00"
+}

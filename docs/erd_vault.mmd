@@ -1,0 +1,94 @@
+%% All monetary numeric attributes use NUMERIC(18,2).
+%% HUB_ACCOUNT UK = (source_system, source_account_id); SAT_ACCOUNT_TRANSACTION UK = (account_hk, source_transaction_id).
+%% Profile/balance satellites append genuine versions; transaction events are immutable without hashdiff versioning.
+%% Audit/Bronze foreign-key targets are abbreviated.
+erDiagram
+    HUB_CUSTOMER ||--o{ LINK_CUSTOMER_ACCOUNT : customer
+    HUB_ACCOUNT ||--|| LINK_CUSTOMER_ACCOUNT : fixed_owner
+    HUB_CUSTOMER ||--|{ SAT_CUSTOMER_PROFILE : versions
+    HUB_ACCOUNT ||--|{ SAT_ACCOUNT_PROFILE : versions
+    HUB_ACCOUNT ||--o{ SAT_ACCOUNT_DAILY_BALANCE : date_versions
+    HUB_ACCOUNT ||--o{ SAT_ACCOUNT_TRANSACTION : immutable_events
+    HUB_CUSTOMER {
+        bigint customer_hk PK
+        text enterprise_customer_id UK
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+    }
+    HUB_ACCOUNT {
+        bigint account_hk PK
+        text source_system UK
+        text source_account_id UK
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+    }
+    LINK_CUSTOMER_ACCOUNT {
+        bigint customer_account_lk PK
+        bigint customer_hk FK
+        bigint account_hk FK,UK
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+    }
+    SAT_CUSTOMER_PROFILE {
+        bigint version_id PK
+        bigint customer_hk FK
+        text full_name
+        text email
+        text phone
+        date date_of_birth
+        text street_address
+        text state
+        text postcode
+        text country
+        text hashdiff
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+        jsonb source_provenance
+    }
+    SAT_ACCOUNT_PROFILE {
+        bigint version_id PK
+        bigint account_hk FK
+        text product_code
+        date opened_date
+        date closed_date
+        text currency_code
+        numeric credit_limit
+        numeric original_principal
+        text hashdiff
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+        jsonb source_provenance
+    }
+    SAT_ACCOUNT_DAILY_BALANCE {
+        bigint version_id PK
+        bigint account_hk FK
+        date balance_date
+        text account_status
+        numeric savings_balance
+        numeric card_outstanding
+        numeric loan_principal_outstanding
+        text hashdiff
+        bigint raw_record_id FK
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+    }
+    SAT_ACCOUNT_TRANSACTION {
+        bigint transaction_id PK
+        bigint account_hk FK,UK
+        text source_transaction_id UK
+        date transaction_date
+        text transaction_type
+        numeric signed_amount
+        text counterparty
+        text category_code
+        bigint raw_record_id FK
+        timestamptz load_timestamp
+        text record_source
+        uuid run_id FK
+    }

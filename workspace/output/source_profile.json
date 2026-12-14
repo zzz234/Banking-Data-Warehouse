@@ -1,0 +1,625 @@
+{
+  "status": "PASSED",
+  "tables": [
+    {
+      "source": "SAVINGS",
+      "table": "customers",
+      "rows": 286,
+      "expected_rows": 286,
+      "missing_values": {
+        "customer_id": 0,
+        "full_name": 0,
+        "email": 36,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 0,
+        "state": 0,
+        "postcode": 0,
+        "country": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "customer_id": 0,
+        "full_name": 286,
+        "email": 286,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 286,
+        "state": 286,
+        "postcode": 286,
+        "country": 286
+      },
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "full_name",
+          "data_type": "text"
+        },
+        {
+          "column_name": "email",
+          "data_type": "text"
+        },
+        {
+          "column_name": "phone",
+          "data_type": "text"
+        },
+        {
+          "column_name": "date_of_birth_text",
+          "data_type": "text"
+        },
+        {
+          "column_name": "street_address",
+          "data_type": "text"
+        },
+        {
+          "column_name": "state",
+          "data_type": "text"
+        },
+        {
+          "column_name": "postcode",
+          "data_type": "text"
+        },
+        {
+          "column_name": "country",
+          "data_type": "text"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "SAVINGS",
+      "table": "accounts",
+      "rows": 312,
+      "expected_rows": 312,
+      "missing_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "opened_date": 0,
+        "closed_date": 288,
+        "currency_code": 0
+      },
+      "padded_text_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "currency_code": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "opened_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "closed_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "currency_code",
+          "data_type": "text"
+        }
+      ]
+    },
+    {
+      "source": "SAVINGS",
+      "table": "daily_balances",
+      "rows": 27387,
+      "expected_rows": 27387,
+      "missing_values": {
+        "account_id": 0,
+        "balance_date": 0,
+        "closing_balance": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "account_id": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "balance_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "closing_balance",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "SAVINGS",
+      "table": "transactions",
+      "rows": 49625,
+      "expected_rows": 49625,
+      "missing_values": {
+        "txn_id": 0,
+        "account_id": 0,
+        "txn_timestamp": 0,
+        "txn_type": 0,
+        "amount": 0,
+        "channel": 0,
+        "description": 0
+      },
+      "padded_text_values": {
+        "txn_id": 0,
+        "account_id": 0,
+        "txn_type": 0,
+        "channel": 0,
+        "description": 0
+      },
+      "columns": [
+        {
+          "column_name": "txn_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "txn_timestamp",
+          "data_type": "timestamp with time zone"
+        },
+        {
+          "column_name": "txn_type",
+          "data_type": "text"
+        },
+        {
+          "column_name": "amount",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "channel",
+          "data_type": "text"
+        },
+        {
+          "column_name": "description",
+          "data_type": "text"
+        }
+      ]
+    },
+    {
+      "source": "CARDS",
+      "table": "customers",
+      "rows": 286,
+      "expected_rows": 286,
+      "missing_values": {
+        "customer_id": 0,
+        "full_name": 0,
+        "email": 0,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 0,
+        "state": 0,
+        "postcode": 0,
+        "country": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "customer_id": 0,
+        "full_name": 286,
+        "email": 286,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 286,
+        "state": 0,
+        "postcode": 286,
+        "country": 0
+      },
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "full_name",
+          "data_type": "text"
+        },
+        {
+          "column_name": "email",
+          "data_type": "text"
+        },
+        {
+          "column_name": "phone",
+          "data_type": "text"
+        },
+        {
+          "column_name": "date_of_birth_text",
+          "data_type": "text"
+        },
+        {
+          "column_name": "street_address",
+          "data_type": "text"
+        },
+        {
+          "column_name": "state",
+          "data_type": "text"
+        },
+        {
+          "column_name": "postcode",
+          "data_type": "text"
+        },
+        {
+          "column_name": "country",
+          "data_type": "text"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "CARDS",
+      "table": "accounts",
+      "rows": 303,
+      "expected_rows": 303,
+      "missing_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "opened_date": 0,
+        "closed_date": 281,
+        "currency_code": 0,
+        "credit_limit": 0
+      },
+      "padded_text_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "currency_code": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "opened_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "closed_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "currency_code",
+          "data_type": "text"
+        },
+        {
+          "column_name": "credit_limit",
+          "data_type": "numeric"
+        }
+      ]
+    },
+    {
+      "source": "CARDS",
+      "table": "daily_balances",
+      "rows": 26561,
+      "expected_rows": 26561,
+      "missing_values": {
+        "account_id": 0,
+        "balance_date": 0,
+        "outstanding_balance": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "account_id": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "balance_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "outstanding_balance",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "CARDS",
+      "table": "transactions",
+      "rows": 42109,
+      "expected_rows": 42109,
+      "missing_values": {
+        "auth_id": 0,
+        "account_id": 0,
+        "posted_date": 0,
+        "merchant_name": 0,
+        "merchant_category_code": 0,
+        "txn_kind": 0,
+        "amount": 0
+      },
+      "padded_text_values": {
+        "auth_id": 0,
+        "account_id": 0,
+        "merchant_name": 0,
+        "merchant_category_code": 0,
+        "txn_kind": 0
+      },
+      "columns": [
+        {
+          "column_name": "auth_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "posted_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "merchant_name",
+          "data_type": "text"
+        },
+        {
+          "column_name": "merchant_category_code",
+          "data_type": "text"
+        },
+        {
+          "column_name": "txn_kind",
+          "data_type": "text"
+        },
+        {
+          "column_name": "amount",
+          "data_type": "numeric"
+        }
+      ]
+    },
+    {
+      "source": "LOANS",
+      "table": "customers",
+      "rows": 285,
+      "expected_rows": 285,
+      "missing_values": {
+        "customer_id": 0,
+        "full_name": 0,
+        "email": 0,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 0,
+        "state": 0,
+        "postcode": 0,
+        "country": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "customer_id": 0,
+        "full_name": 285,
+        "email": 285,
+        "phone": 0,
+        "date_of_birth_text": 0,
+        "street_address": 285,
+        "state": 285,
+        "postcode": 285,
+        "country": 285
+      },
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "full_name",
+          "data_type": "text"
+        },
+        {
+          "column_name": "email",
+          "data_type": "text"
+        },
+        {
+          "column_name": "phone",
+          "data_type": "text"
+        },
+        {
+          "column_name": "date_of_birth_text",
+          "data_type": "text"
+        },
+        {
+          "column_name": "street_address",
+          "data_type": "text"
+        },
+        {
+          "column_name": "state",
+          "data_type": "text"
+        },
+        {
+          "column_name": "postcode",
+          "data_type": "text"
+        },
+        {
+          "column_name": "country",
+          "data_type": "text"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "LOANS",
+      "table": "accounts",
+      "rows": 285,
+      "expected_rows": 285,
+      "missing_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "opened_date": 0,
+        "closed_date": 263,
+        "currency_code": 0,
+        "original_principal": 0
+      },
+      "padded_text_values": {
+        "account_id": 0,
+        "customer_id": 0,
+        "currency_code": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "customer_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "opened_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "closed_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "currency_code",
+          "data_type": "text"
+        },
+        {
+          "column_name": "original_principal",
+          "data_type": "numeric"
+        }
+      ]
+    },
+    {
+      "source": "LOANS",
+      "table": "daily_balances",
+      "rows": 25010,
+      "expected_rows": 25010,
+      "missing_values": {
+        "account_id": 0,
+        "balance_date": 0,
+        "principal_outstanding": 0,
+        "source_updated_at": 0
+      },
+      "padded_text_values": {
+        "account_id": 0
+      },
+      "columns": [
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "balance_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "principal_outstanding",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "source_updated_at",
+          "data_type": "timestamp with time zone"
+        }
+      ]
+    },
+    {
+      "source": "LOANS",
+      "table": "transactions",
+      "rows": 1337,
+      "expected_rows": 1337,
+      "missing_values": {
+        "event_id": 0,
+        "account_id": 0,
+        "event_date": 0,
+        "event_type": 0,
+        "amount": 0,
+        "principal_component": 0,
+        "interest_component": 0
+      },
+      "padded_text_values": {
+        "event_id": 0,
+        "account_id": 0,
+        "event_type": 0
+      },
+      "columns": [
+        {
+          "column_name": "event_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "account_id",
+          "data_type": "text"
+        },
+        {
+          "column_name": "event_date",
+          "data_type": "date"
+        },
+        {
+          "column_name": "event_type",
+          "data_type": "text"
+        },
+        {
+          "column_name": "amount",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "principal_component",
+          "data_type": "numeric"
+        },
+        {
+          "column_name": "interest_component",
+          "data_type": "numeric"
+        }
+      ]
+    }
+  ],
+  "registry_rows": 857,
+  "overlapping_local_customer_ids": {
+    "CARDS/SAVINGS": 286,
+    "CARDS/LOANS": 285,
+    "LOANS/SAVINGS": 285
+  },
+  "source_date_of_birth_examples": {
+    "SAVINGS": [
+      "1956-02-02",
+      "1957-03-03",
+      "1960-06-06"
+    ],
+    "CARDS": [
+      "15/09/1960",
+      "13/07/1958",
+      "12/06/1957"
+    ],
+    "LOANS": [
+      "19811209",
+      "19820110",
+      "19830211"
+    ]
+  },
+  "note": "Local ID overlap does not identify the same person. Silver uses the verified crosswalk. Missing optional fields and padding are profiled here and cleaned in step 05."
+}

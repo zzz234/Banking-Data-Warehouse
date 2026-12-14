@@ -1,0 +1,355 @@
+{
+  "status": "PASSED",
+  "generated_at": "2026-10-13T06:35:43.613170+00:00",
+  "dataset": "/workspace/data",
+  "batch_id": "e54128e8f5f6c03393d5edf6a208058b6260e076a5fc2a059d10fb1562705551",
+  "seed": 32113,
+  "counts": {
+    "enterprise_customers": 500,
+    "accounts": 900,
+    "snapshots": 78958,
+    "transactions": 93071,
+    "customer_dates": 45000,
+    "published_dates": 90
+  },
+  "database_counts": {
+    "boa_bronze.source_record": 174643,
+    "boa_silver.enterprise_customer": 500,
+    "boa_silver.account": 900,
+    "boa_silver.account_daily_balance": 78958,
+    "boa_silver.account_transaction": 93071,
+    "boa_vault.hub_customer": 500,
+    "boa_vault.hub_account": 900,
+    "boa_vault.link_customer_account": 900,
+    "boa_vault.sat_customer_profile": 500,
+    "boa_vault.sat_account_profile": 900,
+    "boa_vault.sat_account_daily_balance": 78958,
+    "boa_vault.sat_account_transaction": 93071,
+    "boa_gold.fact_account_daily_snapshot": 78958,
+    "boa_gold.fact_transaction": 93071
+  },
+  "elapsed_seconds": 9.243,
+  "checks": [
+    {
+      "name": "oracle_file_checksums",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "input_file_checksums",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "postgresql_15_or_later",
+      "passed": true,
+      "details": "15.19 (Debian 15.19-1.pgdg12+2)"
+    },
+    {
+      "name": "dataset_has_successful_complete_pipeline_run",
+      "passed": true,
+      "details": {
+        "run_id": "b0b3987a-25d3-4242-bbaa-7b9e76a8144d"
+      }
+    },
+    {
+      "name": "all_account_identities_and_attributes",
+      "passed": true,
+      "details": {
+        "expected_rows": 900,
+        "actual_rows": 900,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "entire_account_date_key_set_and_amounts",
+      "passed": true,
+      "details": {
+        "expected_rows": 78958,
+        "actual_rows": 78958,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "entire_transaction_key_set_and_values",
+      "passed": true,
+      "details": {
+        "expected_rows": 93071,
+        "actual_rows": 93071,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_daily_transaction_counts_and_movements",
+      "passed": true,
+      "details": {
+        "expected_rows": 1025,
+        "actual_rows": 1025,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_daily_merchant_purchase_totals",
+      "passed": true,
+      "details": {
+        "expected_rows": 4836,
+        "actual_rows": 4836,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "transactions_reconcile_to_balances",
+      "passed": true,
+      "details": {
+        "mismatched_account_dates": 0,
+        "scope": "all published Gold history; opening balance starts at zero"
+      }
+    },
+    {
+      "name": "transactions_follow_opening_and_closure_dates",
+      "passed": true,
+      "details": {
+        "invalid_transaction_days": 0
+      }
+    },
+    {
+      "name": "entire_customer_date_aggregations",
+      "passed": true,
+      "details": {
+        "expected_rows": 45000,
+        "actual_rows": 45000,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_product_category_counts",
+      "passed": true,
+      "details": {
+        "expected_rows": 270,
+        "actual_rows": 270,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_product_combination_counts",
+      "passed": true,
+      "details": {
+        "expected_rows": 697,
+        "actual_rows": 697,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "zero_to_three_category_distribution",
+      "passed": true,
+      "details": {
+        "expected_rows": 360,
+        "actual_rows": 360,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_cross_product_ownership_counts",
+      "passed": true,
+      "details": {
+        "expected_rows": 810,
+        "actual_rows": 810,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "all_daily_borrowing_report_totals",
+      "passed": true,
+      "details": {
+        "expected_rows": 90,
+        "actual_rows": 90,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "deterministic_current_customer_profiles",
+      "passed": true,
+      "details": {
+        "expected_rows": 500,
+        "actual_rows": 500,
+        "missing_keys": 0,
+        "unexpected_keys": 0,
+        "duplicate_keys": 0,
+        "mismatched_values": 0,
+        "examples": [],
+        "missing_examples": []
+      }
+    },
+    {
+      "name": "age_uses_selected_business_date",
+      "passed": true,
+      "details": {
+        "mismatched_rows": 0
+      }
+    },
+    {
+      "name": "all_requested_dates_published",
+      "passed": true,
+      "details": {
+        "expected_dates": 90,
+        "published_dates": 90
+      }
+    },
+    {
+      "name": "publication_account_population_counts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "consistent_publication_metadata",
+      "passed": true,
+      "details": {
+        "inconsistent_facts": 0
+      }
+    },
+    {
+      "name": "consistent_transaction_publication_metadata",
+      "passed": true,
+      "details": {
+        "inconsistent_transaction_facts": 0
+      }
+    },
+    {
+      "name": "successful_source_counts_reconcile",
+      "passed": true,
+      "details": {
+        "unreconciled_files": 0
+      }
+    },
+    {
+      "name": "known_fixture_borrowing_excludes_savings",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "closed_balances_zero",
+      "passed": true,
+      "details": {
+        "closed_observations": 2325
+      }
+    },
+    {
+      "name": "active_zero_balances_retain_holdings",
+      "passed": true,
+      "details": {
+        "active_zero_observations": 4655,
+        "verified_by": "entire_customer_date_aggregations"
+      }
+    },
+    {
+      "name": "referential_and_account_fact_integrity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "all_vault_balance_raw_provenance",
+      "passed": true,
+      "details": {
+        "invalid_references": 0
+      }
+    },
+    {
+      "name": "gold_values_derive_from_referenced_vault_versions",
+      "passed": true,
+      "details": {
+        "invalid_facts": 0
+      }
+    },
+    {
+      "name": "gold_transactions_derive_from_referenced_vault_events",
+      "passed": true,
+      "details": {
+        "invalid_transaction_facts": 0
+      }
+    },
+    {
+      "name": "all_vault_transaction_raw_provenance",
+      "passed": true,
+      "details": {
+        "invalid_transaction_raw_references": 0
+      }
+    }
+  ],
+  "performance": [
+    {
+      "query": "customer_360",
+      "execution_ms": 2.355
+    },
+    {
+      "query": "product_combinations",
+      "execution_ms": 2.12
+    },
+    {
+      "query": "borrowing_daily",
+      "execution_ms": 135.804
+    },
+    {
+      "query": "transaction_daily",
+      "execution_ms": 5.099
+    },
+    {
+      "query": "merchant_spend",
+      "execution_ms": 27.472
+    }
+  ]
+}

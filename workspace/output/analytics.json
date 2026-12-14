@@ -1,0 +1,10 @@
+{
+  "business_date": "2026-03-31",
+  "reports": {
+    "customer_360": 500,
+    "product_combinations": 8,
+    "borrowing_daily": 90,
+    "transaction_types": 9,
+    "top_merchants": 20
+  }
+}

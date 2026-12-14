@@ -1,0 +1,5 @@
+psycopg[binary]==3.2.9
+pandas==2.2.3
+# Recent PyArrow releases used by Streamlit require NumPy 2.0 or newer.
+numpy==2.0.2
+streamlit==1.45.1

@@ -1,0 +1,119 @@
+%% SAVINGS_* = boa_savings.public.*, CARDS_* = boa_cards.public.*, LOANS_* = boa_loans.public.*.
+%% Database names are configurable; keys are unique only inside their source database.
+%% All monetary numeric attributes use NUMERIC(18,2).
+%% Warehouse boa_src_* foreign tables expose these systems through postgres_fdw.
+erDiagram
+    SAVINGS_CUSTOMERS ||--o{ SAVINGS_ACCOUNTS : owns
+    SAVINGS_ACCOUNTS ||--o{ SAVINGS_DAILY_BALANCES : observes
+    CARDS_CUSTOMERS ||--o{ CARDS_ACCOUNTS : owns
+    CARDS_ACCOUNTS ||--o{ CARDS_DAILY_BALANCES : observes
+    LOANS_CUSTOMERS ||--o{ LOANS_ACCOUNTS : owns
+    LOANS_ACCOUNTS ||--o{ LOANS_DAILY_BALANCES : observes
+    SAVINGS_CUSTOMERS {
+        text customer_id PK
+        text full_name
+        text email
+        text phone
+        text date_of_birth_text "YYYY-MM-DD"
+        text street_address
+        text state
+        text postcode
+        text country
+        timestamptz source_updated_at
+    }
+    SAVINGS_ACCOUNTS {
+        text account_id PK
+        text customer_id FK
+        date opened_date
+        date closed_date
+        text currency_code
+    }
+    SAVINGS_DAILY_BALANCES {
+        text account_id PK,FK
+        date balance_date PK
+        numeric closing_balance
+        timestamptz source_updated_at
+    }
+    CARDS_CUSTOMERS {
+        text customer_id PK
+        text full_name
+        text email
+        text phone
+        text date_of_birth_text "DD/MM/YYYY"
+        text street_address
+        text state
+        text postcode
+        text country
+        timestamptz source_updated_at
+    }
+    CARDS_ACCOUNTS {
+        text account_id PK
+        text customer_id FK
+        date opened_date
+        date closed_date
+        text currency_code
+        numeric credit_limit
+    }
+    CARDS_DAILY_BALANCES {
+        text account_id PK,FK
+        date balance_date PK
+        numeric outstanding_balance
+        timestamptz source_updated_at
+    }
+    LOANS_CUSTOMERS {
+        text customer_id PK
+        text full_name
+        text email
+        text phone
+        text date_of_birth_text "YYYYMMDD"
+        text street_address
+        text state
+        text postcode
+        text country
+        timestamptz source_updated_at
+    }
+    LOANS_ACCOUNTS {
+        text account_id PK
+        text customer_id FK
+        date opened_date
+        date closed_date
+        text currency_code
+        numeric original_principal
+    }
+    LOANS_DAILY_BALANCES {
+        text account_id PK,FK
+        date balance_date PK
+        numeric principal_outstanding
+        timestamptz source_updated_at
+    }
+
+    SAVINGS_ACCOUNTS ||--o{ SAVINGS_TRANSACTIONS : records
+    CARDS_ACCOUNTS ||--o{ CARDS_TRANSACTIONS : posts
+    LOANS_ACCOUNTS ||--o{ LOANS_TRANSACTIONS : services
+    SAVINGS_TRANSACTIONS {
+        text txn_id PK
+        text account_id FK
+        timestamptz txn_timestamp
+        text txn_type
+        numeric amount
+        text channel
+        text description
+    }
+    CARDS_TRANSACTIONS {
+        text auth_id PK
+        text account_id FK
+        date posted_date
+        text merchant_name
+        text merchant_category_code
+        text txn_kind
+        numeric amount
+    }
+    LOANS_TRANSACTIONS {
+        text event_id PK
+        text account_id FK
+        date event_date
+        text event_type
+        numeric amount
+        numeric principal_component
+        numeric interest_component
+    }

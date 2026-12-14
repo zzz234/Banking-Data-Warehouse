@@ -1,0 +1,93 @@
+%% All monetary numeric attributes use NUMERIC(18,2).
+%% ACCOUNT UK marks the composite (source_system, source_account_id), not each component alone.
+%% Audit run/raw-run membership references are abbreviated; source provenance is validated by triggers.
+erDiagram
+    %% CUSTOMER_CROSSWALK_VIEW projects Audit identity_registry; this is a logical association, not a view foreign key.
+    IDENTITY_REGISTRY ||..|| CUSTOMER_CROSSWALK_VIEW : projects
+    ENTERPRISE_CUSTOMER ||..o{ CUSTOMER_CROSSWALK_VIEW : validated_during_load
+    ENTERPRISE_CUSTOMER ||--o{ ACCOUNT : owns
+    ACCOUNT ||--o{ ACCOUNT_DAILY_BALANCE : observes
+    ACCOUNT ||--o{ ACCOUNT_TRANSACTION : events
+    SOURCE_RECORD ||--o{ ACCOUNT : provenance
+    SOURCE_RECORD ||--o{ ACCOUNT_DAILY_BALANCE : provenance
+    SOURCE_RECORD ||--o{ ACCOUNT_TRANSACTION : provenance
+    ENTERPRISE_CUSTOMER {
+        text enterprise_customer_id PK
+        text full_name
+        text email
+        text phone
+        date date_of_birth
+        text street_address
+        text state
+        text postcode
+        text country
+        jsonb source_provenance
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    IDENTITY_REGISTRY {
+        text source_system PK
+        text source_customer_id PK
+        text enterprise_customer_id
+        text mapping_method
+        text verification_status
+    }
+    CUSTOMER_CROSSWALK_VIEW {
+        text source_system
+        text source_customer_id
+        text enterprise_customer_id
+        text mapping_method
+        text verification_status
+    }
+    ACCOUNT {
+        bigint account_key PK
+        text source_system UK
+        text source_account_id UK
+        text enterprise_customer_id FK
+        text product_code
+        date opened_date
+        date closed_date
+        text currency_code
+        numeric credit_limit
+        numeric original_principal
+        bigint raw_record_id FK
+        uuid run_id FK
+        timestamptz created_at
+        timestamptz updated_at
+    }
+    ACCOUNT_DAILY_BALANCE {
+        bigint account_key PK,FK
+        date balance_date PK
+        text account_status
+        numeric savings_balance
+        numeric card_outstanding
+        numeric loan_principal_outstanding
+        bigint raw_record_id FK
+        uuid run_id FK
+        timestamptz loaded_at
+    }
+    ACCOUNT_TRANSACTION {
+        bigint account_key PK,FK
+        text source_transaction_id PK
+        date transaction_date
+        text transaction_type
+        numeric signed_amount
+        text counterparty
+        text category_code
+        bigint raw_record_id FK
+        uuid run_id FK
+        timestamptz loaded_at
+    }
+    SOURCE_RECORD {
+        bigint raw_record_id PK
+        uuid run_id FK
+        text batch_id FK
+        text source_system
+        text entity_name
+        text source_record_key
+        date business_date
+        jsonb payload
+        text payload_hash
+        timestamptz extracted_at
+        timestamptz loaded_at
+    }

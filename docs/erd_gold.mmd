@@ -1,0 +1,103 @@
+%% All monetary numeric attributes use NUMERIC(18,2); descriptive dimensions use SCD Type 1.
+%% DIM_ACCOUNT UK = (source_system, source_account_id); snapshot UK = (account_sk, date_sk).
+%% Transaction UK = (account_sk, source_transaction_id); Vault event UK = (account_hk, source_transaction_id).
+%% Both facts enforce a composite account/customer/product FK; Vault boxes show lineage key subsets.
+erDiagram
+    DIM_CUSTOMER ||--o{ DIM_ACCOUNT : owns
+    DIM_PRODUCT ||--o{ DIM_ACCOUNT : categorizes
+    DIM_CUSTOMER ||--o{ FACT_ACCOUNT_DAILY_SNAPSHOT : customer
+    DIM_ACCOUNT ||--o{ FACT_ACCOUNT_DAILY_SNAPSHOT : account
+    DIM_PRODUCT ||--o{ FACT_ACCOUNT_DAILY_SNAPSHOT : product
+    DIM_DATE ||--o{ FACT_ACCOUNT_DAILY_SNAPSHOT : business_date
+    SAT_ACCOUNT_DAILY_BALANCE ||--o| FACT_ACCOUNT_DAILY_SNAPSHOT : accepted_version
+    DIM_CUSTOMER ||--o{ FACT_TRANSACTION : customer
+    DIM_ACCOUNT ||--o{ FACT_TRANSACTION : account
+    DIM_PRODUCT ||--o{ FACT_TRANSACTION : product
+    DIM_DATE ||--o{ FACT_TRANSACTION : business_date
+    DIM_TRANSACTION_TYPE ||--o{ FACT_TRANSACTION : event_type
+    SAT_ACCOUNT_TRANSACTION ||--o| FACT_TRANSACTION : immutable_event
+    DIM_CUSTOMER {
+        bigint customer_sk PK
+        text enterprise_customer_id UK
+        text full_name
+        text email
+        text phone
+        date date_of_birth
+        text street_address
+        text state
+        text postcode
+        text country
+        timestamptz updated_at
+    }
+    DIM_ACCOUNT {
+        bigint account_sk PK
+        text source_system UK
+        text source_account_id UK
+        bigint customer_sk FK
+        integer product_sk FK
+        date opened_date
+        date closed_date
+        text currency_code
+    }
+    DIM_PRODUCT {
+        integer product_sk PK
+        text product_code UK
+        text product_name
+    }
+    DIM_DATE {
+        integer date_sk PK
+        date full_date UK
+        integer day_of_month
+        integer month_number
+        text month_name
+        integer quarter_number
+        integer year_number
+        integer day_of_week
+        boolean is_weekend
+    }
+    FACT_ACCOUNT_DAILY_SNAPSHOT {
+        bigint snapshot_sk PK
+        integer date_sk FK,UK
+        bigint customer_sk FK
+        bigint account_sk FK,UK
+        integer product_sk FK
+        text account_status
+        numeric savings_balance
+        numeric card_outstanding
+        numeric loan_principal_outstanding
+        numeric credit_limit_amount
+        bigint vault_balance_version_id FK
+        uuid load_run_id FK
+        timestamptz loaded_at
+    }
+    SAT_ACCOUNT_DAILY_BALANCE {
+        bigint version_id PK
+        bigint account_hk FK
+        date balance_date
+    }
+    DIM_TRANSACTION_TYPE {
+        integer transaction_type_sk PK
+        text transaction_type_code UK
+        text transaction_type_name
+    }
+    FACT_TRANSACTION {
+        bigint transaction_sk PK
+        text source_transaction_id UK
+        integer date_sk FK
+        bigint customer_sk FK
+        bigint account_sk FK,UK
+        integer product_sk FK
+        integer transaction_type_sk FK
+        numeric signed_amount
+        text counterparty
+        text category_code
+        bigint vault_transaction_id FK
+        uuid load_run_id FK
+        timestamptz loaded_at
+    }
+    SAT_ACCOUNT_TRANSACTION {
+        bigint transaction_id PK
+        bigint account_hk FK,UK
+        text source_transaction_id UK
+        date transaction_date
+    }

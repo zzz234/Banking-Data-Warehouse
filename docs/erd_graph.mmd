@@ -1,0 +1,8 @@
+flowchart LR
+    C["Customer<br/>enterprise_customer_id"] -->|HOLDS| A["Account<br/>source_system + source_account_id<br/>status · exact balance cents"]
+    A -->|OF_PRODUCT| P["Product<br/>SAVINGS / CREDIT_CARD / LOAN"]
+    C -->|LIVES_AT| D["Address<br/>street_address + postcode"]
+    A -->|"TRANSACTED_AT<br/>purchase count + exact total cents"| M["Merchant<br/>name + MCC"]
+    G["Published Gold snapshot"] -.-> C
+    G -.-> A
+    G -.-> M
